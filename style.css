@@ -1,0 +1,476 @@
+/* --- GLOBAL THEMATIC ARCHITECTURE VARIABLES & STYLES --- */
+body {
+    background-color: #0b0f19;
+    color: #f3f4f6;
+    font-family: 'Inter', sans-serif;
+    overflow-x: hidden;
+}
+
+/* --- DYNAMIC UNIQUE PAGE GRADIENT ENVIROMENTS --- */
+.tab-view {
+    position: relative;
+    border-radius: 12px;
+}
+
+/* Dashboard Glow Theme: Deep Amber/Teal Matrix */
+.theme-dashboard::before {
+    content: "";
+    position: absolute;
+    top: -10%; left: -10%; width: 50%; height: 60%;
+    background: radial-gradient(circle, rgba(13, 148, 136, 0.08) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* Patients Page Theme: Regal Royal/Indigo Mood */
+.theme-patients {
+    background: linear-gradient(180deg, #090d16 0%, #0b0f19 100%);
+    padding: 20px;
+    border-radius: 16px;
+    border: 1px solid rgba(79, 70, 229, 0.1);
+}
+.theme-patients::before {
+    content: "";
+    position: absolute;
+    bottom: -20%; right: -10%; width: 60%; height: 70%;
+    background: radial-gradient(circle, rgba(79, 70, 229, 0.07) 0%, transparent 65%);
+    pointer-events: none;
+}
+
+/* Predictions Page Theme: Deep Purple Neural Intelligence Lab */
+.theme-predictions {
+    background: linear-gradient(180deg, #0a0b10 0%, #0b0f19 100%);
+    padding: 24px;
+    border-radius: 16px;
+    border: 1px solid rgba(124, 58, 237, 0.15);
+}
+.theme-predictions::before {
+    content: "";
+    position: absolute;
+    top: -15%; right: 15%; width: 50%; height: 50%;
+    background: radial-gradient(circle, rgba(124, 58, 237, 0.09) 0%, transparent 70%);
+    pointer-events: none;
+}
+
+/* --- TOPBAR NAVIGATION SYSTEM HEADER --- */
+.topbar-nav {
+    background-color: #0f172a !important;
+    border-bottom: 1px solid #1e293b;
+    padding: 12px 16px;
+}
+
+.brand-container-topbar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+}
+
+.brand-icon-wrapper-topbar {
+    background: rgba(14, 165, 233, 0.15);
+    width: 38px;
+    height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    font-size: 1.1rem;
+}
+
+.brand-name-topbar {
+    font-weight: 700;
+    font-size: 1.2rem;
+    color: #ffffff;
+    line-height: 1.1;
+}
+
+.brand-subtext-topbar {
+    font-size: 0.65rem;
+    font-weight: 700;
+    color: #38bdf8;
+    letter-spacing: 0.08em;
+}
+
+/* Links inside the Top Navbar Header */
+.topbar-nav .top-nav-link {
+    color: #94a3b8 !important;
+    padding: 8px 20px !important;
+    border-radius: 8px;
+    font-weight: 500;
+    font-size: 0.95rem;
+    display: flex;
+    align-items: center;
+    transition: all 0.25s ease;
+    cursor: pointer;
+}
+
+.topbar-nav .top-nav-link:hover {
+    color: #ffffff !important;
+    background-color: rgba(30, 41, 59, 0.6);
+}
+
+.topbar-nav .top-nav-link.active {
+    color: #ffffff !important;
+    background-color: #1e293b;
+    box-shadow: inset 0 -3px 0 #0284c7;
+    border-radius: 8px 8px 2px 2px;
+}
+
+/* Content Area Configuration */
+.main-content-viewport {
+    min-height: calc(100vh - 65px);
+    background-color: #0b0f19;
+    width: 100%;
+}
+
+/* --- PREMIUM HERO BANNER CONTAINER --- */
+.telecare-hero-banner {
+    position: relative;
+    background: linear-gradient(135deg, #0f172a 0%, #0d9488 50%, #111827 100%);
+    border-radius: 16px;
+    padding: 3rem 2.5rem;
+    overflow: hidden;
+    border: 1px solid rgba(13, 148, 136, 0.25);
+    box-shadow: 0 12px 35px -15px rgba(0, 0, 0, 0.8);
+}
+
+.banner-status-badge {
+    background-color: rgba(52, 211, 153, 0.15);
+    color: #34d399;
+    border: 1px solid rgba(52, 211, 153, 0.3);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    padding: 6px 14px;
+    border-radius: 50px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.pulse-dot {
+    width: 6px;
+    height: 6px;
+    background-color: #34d399;
+    border-radius: 50%;
+    box-shadow: 0 0 8px #34d399;
+    animation: badgePulse 2s infinite ease-in-out;
+}
+
+.btn-cyan-pulse {
+    background: #06b6d4;
+    color: #0f172a !important;
+    font-weight: 600;
+    border: none;
+    transition: all 0.3s ease;
+    box-shadow: 0 0 15px rgba(6, 182, 212, 0.3);
+}
+.btn-cyan-pulse:hover {
+    background: #22d3ee;
+    transform: translateY(-2px);
+    box-shadow: 0 0 25px rgba(6, 182, 212, 0.5);
+}
+
+/* --- FLOATING BACKGROUND ANIMATED SYMBOLS --- */
+.floating-bg-icons {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.floating-icon {
+    position: absolute;
+    color: rgba(255, 255, 255, 0.05);
+    filter: drop-shadow(0 0 10px rgba(6, 182, 212, 0.08));
+}
+
+.icon-brain { top: 15%; right: 28%; font-size: 2.3rem; animation: floatSlowly 12s infinite ease-in-out; }
+.icon-heart { top: 22%; right: 8%; font-size: 3.2rem; color: rgba(239, 68, 68, 0.04); animation: floatFaster 9s infinite ease-in-out; }
+.icon-stethoscope { bottom: 25%; right: 45%; font-size: 2.6rem; animation: floatDiagonal 15s infinite ease-in-out; }
+.icon-pulse { bottom: 18%; right: 16%; font-size: 2.1rem; animation: floatSlowly 10s infinite ease-in-out; }
+
+/* --- HIGH CONTRAST DARK FORM CONTROLS --- */
+.form-control-dark {
+    background-color: #1f2937 !important;
+    color: #ffffff !important;
+    border: 1px solid #374151 !important;
+}
+.form-control-dark:focus {
+    background-color: #1f2937 !important;
+    color: #ffffff !important;
+    border-color: #3b82f6 !important;
+    box-shadow: 0 0 0 0.25rem rgba(59, 130, 246, 0.25) !important;
+}
+.form-control-dark::placeholder {
+    color: #9ca3af !important;
+    opacity: 0.6 !important;
+}
+
+/* --- SYSTEM KPI DISPLAY CARDS --- */
+.kpi-card {
+    background-color: #111827;
+    border: 1px solid #1f2937;
+    padding: 20px;
+    border-radius: 12px;
+    height: 100%;
+}
+.kpi-title {
+    color: #9ca3af;
+    font-size: 0.85rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    margin-bottom: 6px;
+}
+.kpi-value {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+/* --- CHART DISPLAY MODULE WRAPPERS --- */
+.chart-container {
+    background-color: #111827;
+    border: 1px solid #1f2937;
+    border-radius: 12px;
+    padding: 20px;
+    position: relative;
+    z-index: 1;
+}
+
+/* --- PATIENT GRID TELEMETRY TABLE STYLING --- */
+.table-dark-custom {
+    --bs-table-bg: transparent;
+    --bs-table-hover-bg: rgba(31, 41, 55, 0.4);
+    color: #e5e7eb;
+}
+.table-dark-custom thead th {
+    background-color: #1f2937;
+    color: #9ca3af;
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 14px 16px;
+    border-bottom: 2px solid #374151;
+}
+.table-dark-custom tbody td {
+    padding: 16px;
+    border-bottom: 1px solid #1f2937;
+}
+
+/* Health Evaluation Status Badges */
+.badge-healthy   { background: rgba(16, 185, 129, 0.12); color: #10b981; border: 1px solid rgba(16, 185, 129, 0.25); padding: 5px 12px; border-radius: 50px; font-weight: 600; }
+.badge-medium    { background: rgba(245, 158, 11, 0.12); color: #f59e0b; border: 1px solid rgba(245, 158, 11, 0.25); padding: 5px 12px; border-radius: 50px; font-weight: 600; }
+.badge-high      { background: rgba(239, 68, 68, 0.12);  color: #ef4444; border: 1px solid rgba(239, 68, 68, 0.25);  padding: 5px 12px; border-radius: 50px; font-weight: 600; }
+.badge-critical  { background: rgba(127, 29, 29, 0.25);  color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.4);   padding: 5px 12px; border-radius: 50px; font-weight: 600; }
+
+/* --- AI PREDICTIONS ENGINE VIEW SANDBOX --- */
+.prediction-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 24px;
+    position: relative;
+    z-index: 1;
+}
+.prediction-card {
+    background-color: rgba(17, 24, 39, 0.85);
+    border: 1px solid #1f2937;
+    border-radius: 16px;
+    padding: 24px;
+    backdrop-filter: blur(4px);
+}
+.prediction-card h3 {
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: #ffffff;
+    margin-bottom: 20px;
+}
+
+/* Metric Score Ring */
+.score-ring {
+    width: 170px;
+    height: 170px;
+    border-radius: 50%;
+    background: conic-gradient(#1f2937 0%, #1f2937 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.5s ease;
+}
+.score-inner {
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    background-color: #111827;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+}
+
+/* Confidence Meters */
+.confidence-track { width: 100%; height: 6px; background-color: #1f2937; border-radius: 10px; overflow: hidden; }
+.confidence-fill { width: 0%; height: 100%; background: linear-gradient(90deg, #3b82f6, #06b6d4); transition: width 0.6s cubic-bezier(0.1, 1, 0.1, 1); }
+
+/* Recommendation Cards */
+.recommendation { padding: 14px 18px; border-radius: 10px; display: flex; align-items: center; gap: 14px; font-size: 0.92rem; font-weight: 500; }
+
+/* --- CSS ANIMATION TIMELINE KEYFRAMES --- */
+@keyframes badgePulse {
+    0%, 100% { transform: scale(1); opacity: 0.6; }
+    50% { transform: scale(1.3); opacity: 1; }
+}
+@keyframes floatSlowly {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-12px) rotate(6deg); }
+}
+@keyframes floatFaster {
+    0%, 100% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(-18px) scale(1.05); }
+}
+@keyframes floatDiagonal {
+    0%, 100% { transform: translate(0, 0) rotate(0deg); }
+    50% { transform: translate(-15px, -10px) rotate(-8deg); }
+}
+
+/* Responsive View Matrix Triggers */
+@media (max-width: 1200px) {
+    .prediction-grid { grid-template-columns: 1fr; }
+}
+
+#hemoglobinChart {
+    display: block !important;
+    width: 100% !important;
+    height: 100% !important;
+    min-height: 220px;
+}
+/* --- PREMIUM GLOWING DARK SYSTEM DESIGN --- */
+:root {
+    --bg-main: #090d16;                /* Deep space dark backdrop */
+    --bg-card: #0f1524;                /* Solid high-contrast card slate */
+    --border-subtle: #1e293b;          /* Dark gray divider boundaries */
+    
+    /* Neon Status Visual Signals */
+    --clr-cyan: #00b4d8;
+    --clr-healthy: #10b981;
+    --clr-medium: #eab308;
+    --clr-high: #f97316;
+    --clr-critical: #ef4444;
+}
+
+body {
+    background-color: var(--bg-main);
+    color: #f1f5f9;
+    font-family: 'Inter', sans-serif;
+    overflow-x: hidden;
+}
+
+/* --- THE PREMIUM HERO BANNER ASSEMBLY --- */
+.telecare-hero-banner {
+    background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #111827 100%);
+    border: 1px solid var(--border-subtle);
+    border-radius: 20px;
+    padding: 3rem;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.7);
+}
+
+/* Subtle background illumination element */
+.telecare-hero-banner::after {
+    content: "";
+    position: absolute;
+    top: -20%; right: -10%; width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(99, 102, 241, 0.15) 0%, transparent 70%);
+    pointer-events: none;
+}
+
+/* --- THE STATUS KPI GLOW CARDS MATRIX --- */
+.kpi-card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: 16px;
+    padding: 24px;
+    height: 100%;
+    position: relative;
+    transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.kpi-card:hover {
+    transform: translateY(-4px);
+}
+
+/* Individual accent lighting per specific indicator card status */
+.kpi-card.kpi-total { border-left: 4px solid var(--clr-cyan); }
+.kpi-card.kpi-healthy { border-left: 4px solid var(--clr-healthy); }
+.kpi-card.kpi-medium { border-left: 4px solid var(--clr-medium); }
+.kpi-card.kpi-high { border-left: 4px solid var(--clr-high); }
+.kpi-card.kpi-critical { border-left: 4px solid var(--clr-critical); }
+
+.kpi-title {
+    color: #64748b;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    margin-bottom: 8px;
+}
+.kpi-value {
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: #ffffff;
+    line-height: 1;
+}
+
+/* --- VISUALIZATION DATA CONTAINERS --- */
+.chart-container, .table-container-wrapper, .prediction-card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+}
+
+/* --- RE-STYLED DARK MODE SELECT DROPDOWNS --- */
+select.form-control-dark {
+    appearance: none;
+    -webkit-appearance: none;
+    background-color: #0f172a !important;
+    color: #f1f5f9 !important;
+    border: 1px solid #334155 !important;
+    padding: 10px 36px 10px 16px !important;
+    border-radius: 10px !important;
+    cursor: pointer;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%2394a3b8'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'/%3E%3C/svg%3E") !important;
+    background-repeat: no-repeat !important;
+    background-position: right 12px center !important;
+    background-size: 16px !important;
+}
+
+/* Style options menu dropdown block */
+select.form-control-dark option {
+    background-color: #0f172a;
+    color: #f1f5f9;
+    padding: 12px;
+}
+
+/* --- THE NEON GLOW BUTTON ELEMENT --- */
+.btn-cyan-pulse {
+    background: #0284c7;
+    color: #ffffff !important;
+    font-weight: 600;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 12px;
+    transition: all 0.25s ease;
+    box-shadow: 0 0 20px rgba(2, 132, 199, 0.3);
+}
+.btn-cyan-pulse:hover {
+    background: #0369a1;
+    box-shadow: 0 0 30px rgba(2, 132, 199, 0.6);
+    transform: translateY(-1px);
+}

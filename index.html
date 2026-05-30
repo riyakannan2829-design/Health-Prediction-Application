@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TeleCare AI Engine Dashboard</title>
+    <!-- CSS Dependencies -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- TOPBAR NAVIGATION LAYER -->
+    <nav class="navbar navbar-expand-lg navbar-dark topbar-nav sticky-top">
+        <div class="container-fluid px-4">
+            <!-- Brand Identity -->
+            <div class="brand-container-topbar" onclick="switchTab('dashboard')">
+                <div class="brand-icon-wrapper-topbar">
+                    <i class="fa-solid fa-bolt-lightning text-info"></i>
+                </div>
+                <div>
+                    <div class="brand-name-topbar">TeleCare</div>
+                    <div class="brand-subtext-topbar">AI HEALTHCARE</div>
+                </div>
+            </div>
+
+            <!-- Mobile Toggle Menu Button -->
+            <button class="navbar-toggler border-secondary" type="button" data-bs-toggle="collapse" data-bs-target="#topbarSupportedContent">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <!-- Navigation Links Matrix -->
+            <div class="collapse navbar-collapse" id="topbarSupportedContent">
+                <ul class="navbar-nav ms-auto align-items-center gap-2 my-2 my-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link top-nav-link active" id="nav-dashboard" onclick="switchTab('dashboard')">
+                            <i class="fa-solid fa-chart-pie me-2"></i>Dashboard
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link top-nav-link" id="nav-patients" onclick="switchTab('patients')">
+                            <i class="fa-solid fa-user-group me-2"></i>Patients
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link top-nav-link" id="nav-predictions" onclick="switchTab('predictions')">
+                            <i class="fa-solid fa-brain me-2"></i>Predictions
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- MAIN VIEWPORT CONTENT CONTAINER -->
+    <div class="container-fluid p-4 main-content-viewport">
+        
+        <!-- MODULE: CENTRAL SYSTEM DASHBOARD VIEW -->
+        <div id="view-dashboard" class="tab-view theme-dashboard">
+            
+            <!-- PREMIUM ANIMATED HERO BANNER -->
+            <div class="telecare-hero-banner mb-4">
+                <div class="floating-bg-icons">
+                    <i class="fa-solid fa-brain floating-icon icon-brain"></i>
+                    <i class="fa-solid fa-heart floating-icon icon-heart"></i>
+                    <i class="fa-solid fa-stethoscope floating-icon icon-stethoscope"></i>
+                    <i class="fa-solid fa-wave-square floating-icon icon-pulse"></i>
+                </div>
+
+                <div class="position-relative" style="z-index: 2;">
+                    <div class="mb-3">
+                        <span class="banner-status-badge">
+                            <span class="pulse-dot"></span> AI ENGINE ACTIVE • 99.8% UPTIME
+                        </span>
+                    </div>
+                    <h1 class="fw-bold text-white display-5 m-0 mb-2">TeleCare <span class="text-info">AI Dashboard</span></h1>
+                    <p class="text-secondary col-lg-8 p-0 m-0 mb-4" style="font-size: 1.02rem; line-height: 1.6;">
+                        Intelligent health monitoring & disease prediction platform — real-time biomarker analysis across your entire patient cohort.
+                    </p>
+                    <div class="d-flex gap-2">
+                        <!-- Only the Action Run Button Remains -->
+                        <button class="btn btn-cyan-pulse px-4 py-2 rounded-3" onclick="switchTab('predictions')">
+                            <i class="fa-solid fa-bolt me-2"></i>Run New Prediction
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- KPI Card Matrix Grid Row -->
+            <div class="row g-3 mb-4">
+                <div class="col-6 col-md-4 col-xl-2">
+                    <div class="kpi-card">
+                        <div class="kpi-title">Total Patients</div>
+                        <div class="kpi-value" id="kpi-total">0</div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-4 col-xl-2">
+                    <div class="kpi-card">
+                        <div class="kpi-title">Healthy Patients</div>
+                        <div class="kpi-value text-success" id="kpi-healthy">0</div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-4 col-xl-2">
+                    <div class="kpi-card">
+                        <div class="kpi-title">High Risk</div>
+                        <div class="kpi-value text-warning" id="kpi-high">0</div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-4 col-xl-2">
+                    <div class="kpi-card">
+                        <div class="kpi-title">Critical Cases</div>
+                        <div class="kpi-value text-danger" id="kpi-critical">0</div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-4 col-xl-2">
+                    <div class="kpi-card">
+                        <div class="kpi-title">AI Accuracy</div>
+                        <div class="kpi-value text-info">99.2%</div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-4 col-xl-2">
+                    <div class="kpi-card">
+                        <div class="kpi-title">Today's Predictions</div>
+                        <div class="kpi-value text-primary">14</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Analytics & Trend Charts Visualization Layout Grid -->
+            <div class="row g-4 mb-5">
+                <div class="col-md-6 col-xl-3">
+                    <div class="chart-container">
+                        <h6 class="text-uppercase tracking-wider small fw-bold text-secondary mb-3">
+                            <i class="fa-solid fa-droplet text-info me-2"></i>Glucose Trend Analysis
+                        </h6>
+                        <div style="height:220px;"><canvas id="glucoseChart"></canvas></div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-xl-3">
+                    <div class="chart-container">
+                        <h6 class="text-uppercase tracking-wider small fw-bold text-secondary mb-3">
+                            <i class="fa-solid fa-vial me-2" style="color: #10b981;"></i>Hemoglobin Trend Analysis
+                        </h6>
+                        <div style="height:220px;"><canvas id="hemoglobinChart"></canvas></div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-xl-3">
+                    <div class="chart-container">
+                        <h6 class="text-uppercase tracking-wider small fw-bold text-secondary mb-3">
+                            <i class="fa-solid fa-heart-pulse text-danger me-2"></i>Cholesterol Trend Analysis
+                        </h6>
+                        <div style="height:220px;"><canvas id="cholesterolChart"></canvas></div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-xl-3">
+                    <div class="chart-container">
+                        <h6 class="text-uppercase tracking-wider small fw-bold text-secondary mb-3">
+                            <i class="fa-solid fa-pie-chart text-primary me-2"></i>Health Risk Distribution
+                        </h6>
+                        <div style="height:220px;"><canvas id="riskChart"></canvas></div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="dashboard-table-anchor"></div>
+        </div>
+
+        <!-- MODULE: ISOLATED PATIENTS VIEW -->
+        <div id="view-patients" class="tab-view theme-patients d-none">
+            <div id="patients-table-anchor"></div>
+        </div>
+
+        <!-- MODULE: STANDALONE THREE COLUMN AI PREDICTIONS SANDBOX -->
+        <div id="view-predictions" class="tab-view theme-predictions d-none">
+            <div class="mb-4">
+                <h1 class="fw-bold">AI Health Prediction Engine</h1>
+                <p class="text-secondary m-0">Intelligent healthcare prediction parameters powered by AI pipeline parameters</p>
+            </div>
+            <div class="prediction-grid">
+                <div class="prediction-card">
+                    <h3>AI Health Prediction</h3>
+                    <form id="sandboxForm" onsubmit="executeSandboxAnalysis(event)">
+                        <div class="mb-3">
+                            <label class="small text-secondary mb-1">Glucose (mg/dL)</label>
+                            <input type="number" id="sb-glucose" class="form-control form-control-dark" placeholder="e.g. 95" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="small text-secondary mb-1">Hemoglobin (g/dL)</label>
+                            <input type="number" step="0.1" id="sb-hemo" class="form-control form-control-dark" placeholder="e.g. 13.5" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="small text-secondary mb-1">Cholesterol (mg/dL)</label>
+                            <input type="number" id="sb-choles" class="form-control form-control-dark" placeholder="e.g. 190" required>
+                        </div>
+                        <button type="submit" id="runAnalysisBtn" class="w-100 py-2 btn-cyan-pulse mt-2 border-0 rounded-3">
+                            <i class="fas fa-brain me-2"></i> Run AI Analysis
+                        </button>
+                    </form>
+                </div>
+                
+                <div class="prediction-card text-center">
+                    <h3>Health Score Meter</h3>
+                    <div class="score-ring mx-auto"><div class="score-inner"><h1 id="healthScore" class="m-0 fw-bold">--</h1><span>out of 100</span></div></div>
+                    <div class="confidence-section w-100 mt-4">
+                        <div class="d-flex justify-content-between mb-1"><span>AI Confidence</span><span id="confidenceValue" class="text-info">--%</span></div>
+                        <div class="confidence-track"><div id="confidenceFill" class="confidence-fill"></div></div>
+                        <div class="d-flex justify-content-between mt-2 small text-secondary">
+                            <span><i class="fa-solid fa-circle text-success me-1 small"></i>Low</span>
+                            <span><i class="fa-solid fa-circle text-warning me-1 small"></i>Med</span>
+                            <span><i class="fa-solid fa-circle text-danger me-1 small"></i>High</span>
+                            <span><i class="fa-solid fa-circle text-dark me-1 small" style="color:#7f1d1d !important"></i>Critical</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="prediction-card">
+                    <h3>AI Health Recommendations</h3>
+                    <div id="recommendationList" class="d-flex flex-column gap-2">
+                        <div class="text-center text-secondary py-5">Input raw diagnostic vectors and click execute analyzer pathway parameters.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- SHARED MASTER PATIENT MANAGEMENT COMPONENT -->
+    <div id="master-patient-component" class="d-none mt-2">
+        <div class="table-container-wrapper p-4 rounded-4" style="background-color: rgba(17, 24, 39, 0.7); border: 1px solid #1f2937; backdrop-filter: blur(10px);">
+            <div class="d-flex flex-column flex-sm-row justify-content-between align-items-start align-items-sm-center gap-3 mb-4">
+                <div class="d-flex align-items-center gap-3">
+                    <i class="fa-solid fa-users-viewfinder text-info fs-3"></i>
+                    <div>
+                        <h3 class="fw-bold m-0">Patient Management</h3>
+                    </div>
+                </div>
+                <button class="btn btn-primary px-4 rounded-3" onclick="openPatientModal()"><i class="fa-solid fa-circle-plus me-2"></i>Register New Entry</button>
+            </div>
+            
+            <div class="row g-2 mb-4 justify-content-end">
+                <div class="col-sm-3 col-md-2">
+                    <select id="tableStatusFilter" class="form-select form-control-dark" onchange="filterPatientTable()">
+                        <option value="All Status">All Status</option>
+                        <option value="Healthy">Healthy</option>
+                        <option value="Medium">Medium</option>
+                        <option value="High Risk">High</option>
+                        <option value="Critical">Critical</option>
+                    </select>
+                </div>
+                <div class="col-sm-4 col-md-3">
+                    <div class="input-group">
+                        <span class="input-group-text bg-dark-custom border-secondary border-opacity-25 text-secondary"><i class="fa-solid fa-magnifying-glass"></i></span>
+                        <input type="text" id="tableSearchInput" class="form-control form-control-dark" placeholder="Filter patients..." onkeyup="filterPatientTable()">
+                    </div>
+                </div>
+            </div>
+
+            <div class="table-responsive">
+                <table class="table table-dark-custom align-middle m-0">
+                    <thead>
+                        <tr>
+                            <th>Full Name</th>
+                            <th>Glucose</th>
+                            <th>Hemoglobin</th>
+                            <th>Cholesterol</th>
+                            <th>AI Remarks</th>
+                            <th>Status</th>
+                            <th class="text-end">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="patientTableBody"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- PERSISTENT FORM MODAL CONTAINER -->
+    <div class="modal fade" id="patientModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-secondary border-opacity-50" style="background-color: #111827; color: white;">
+                <div class="modal-header border-secondary border-opacity-25">
+                    <h5 class="modal-title fw-bold" id="modalTitle">Register New Record Profile</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <form id="patientForm" onsubmit="savePatientForm(event)">
+                    <div class="modal-body">
+                        <input type="hidden" id="form-id">
+                        <div class="mb-3"><label class="small text-secondary mb-1">Full Name</label><input type="text" id="form-name" class="form-control form-control-dark" required></div>
+                        <div class="mb-3"><label class="small text-secondary mb-1">Email Address</label><input type="email" id="form-email" class="form-control form-control-dark" required></div>
+                        <div class="mb-3"><label class="small text-secondary mb-1">Date of Birth</label><input type="date" id="form-dob" class="form-control form-control-dark" required></div>
+                        <div class="row g-2">
+                            <div class="col-4"><label class="small text-secondary mb-1">Glucose</label><input type="number" id="form-glucose" class="form-control form-control-dark" required></div>
+                            <div class="col-4"><label class="small text-secondary mb-1">Hemoglobin</label><input type="number" step="0.1" id="form-hemo" class="form-control form-control-dark" required></div>
+                            <div class="col-4"><label class="small text-secondary mb-1">Cholesterol</label><input type="number" id="form-choles" class="form-control form-control-dark" required></div>
+                        </div>
+                    </div>
+                    <div class="modal-footer border-secondary border-opacity-25">
+                        <button type="button" class="btn btn-outline-secondary text-white px-4 rounded-3" data-bs-dismiss="modal">Close</button>
+                        <button type="submit" class="btn btn-primary px-4 rounded-3">Commit Vector File</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Script Dependencies -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
